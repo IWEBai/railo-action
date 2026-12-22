@@ -62,6 +62,7 @@ runs:
     INPUT_BASE_BRANCH: ${{ inputs.base_branch }}
     INPUT_SARIF: ${{ inputs.sarif }}
     INPUT_FAIL_ON_FINDINGS: ${{ inputs.fail_on_findings }}
+    INPUT_RUN_TESTS: ${{ inputs.run_tests }}
     FIXPOINT_MAX_DIFF_LINES: ${{ inputs.max_diff_lines }}
     FIXPOINT_TEST_BEFORE_COMMIT: ${{ inputs.test_before_commit }}
     FIXPOINT_TEST_COMMAND: ${{ inputs.test_command }}
