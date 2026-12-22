@@ -87,7 +87,7 @@ Each fix PR states, per finding, what was checked:
 
 - **Rescan.** The rules run again on the patched file: the finding must be gone and no new finding may appear.
 - **Safe pattern present.** The rewritten code must contain the known-safe construct (a bound query parameter, an argument list, an escaping call).
-- **Your tests.** Your own CI runs on every fix PR, like on any other change. Railo also tries the project's test command before and after each fix and drops a fix that adds a failure, but it runs inside the Action's container, which does not have your project's dependencies installed, so for most projects the command cannot start there. A test command that cannot start is not counted against a fix.
+- **Your tests.** Your own CI runs on every fix PR, like on any other change; that is the real test. Railo does not run your tests unless the workflow turns that on with `run_tests: true`. It then runs `test_command` before and after each fix and drops a fix that adds a failure. That run happens inside the Action's container, which does not have your project's dependencies installed, so for many projects the command cannot start there. With tests off, each finding's result says `tests=NOT_RUN`.
 
 Every fix PR needs your review before merging.
 
@@ -99,8 +99,9 @@ Every fix PR needs your review before merging.
 | `mode` | `warn` | `warn` or `enforce` |
 | `base_branch` | the PR's base branch | Branch to diff against |
 | `max_diff_lines` | `500` | Largest total diff Railo will deliver in one run |
-| `test_before_commit` | `false` | Only for direct pushes (`RAILO_DELIVERY=push`): also run `test_command` first, inside the Action's container. |
-| `test_command` | `pytest` | Command used by `test_before_commit` |
+| `run_tests` | `false` | `true` runs `test_command` before and after each fix and drops a fix that adds a failure. Off by default: the tests are the pull request's own code and run with the job's permissions. Only on `pull_request`, `push`, `workflow_dispatch` and `schedule` events, never for a pull request from a fork. |
+| `test_before_commit` | `false` | Only for direct pushes (`RAILO_DELIVERY=push`), and only with `run_tests`: commit just the fixes a test run cleared. |
+| `test_command` | `pytest` | Command used when `run_tests` is `true`. A test command alone does not run tests. |
 | `fail_on_findings` | `false` | Warn mode only: fail the job when Railo finds something |
 | `sarif` | none | SARIF files from scanners you already run, as globs (e.g. `results/*.sarif`) |
 
