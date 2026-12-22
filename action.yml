@@ -23,12 +23,16 @@ inputs:
     description: "Largest total diff Railo will deliver in one run (safety rail)."
     required: false
     default: "500"
+  run_tests:
+    description: "'true' runs test_command before and after each fix and drops a fix that adds a failure. Off by default: your tests are the pull request's own code and run with the job's permissions. Runs only on pull_request, push, workflow_dispatch and schedule events, and never for a pull request from a fork."
+    required: false
+    default: "false"
   test_before_commit:
-    description: "Run your tests before delivering fixes; a fix that adds a failure is dropped."
+    description: "Only for direct pushes (RAILO_DELIVERY=push), and only with run_tests: commit just the fixes a test run cleared. Without run_tests it runs nothing."
     required: false
     default: "false"
   test_command:
-    description: "Command to run when test_before_commit is true (e.g. pytest, npm test)."
+    description: "Command used when run_tests is true (e.g. pytest, npm test). A test command alone does not run tests."
     required: false
     default: "pytest"
   fail_on_findings:
