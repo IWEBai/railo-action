@@ -57,8 +57,8 @@ Fix quality is measured on every release against a benchmark of reviewed vulnera
 | Python fix class | Example rewrite |
 |------------------|-----------------|
 | SQL injection (CWE-89) | `cur.execute(f"... {x}")` → `cur.execute("... %s", (x,))` |
-| Command injection (CWE-78) | `os.system("ping -c 1 " + host)` → `subprocess.run(["ping", "-c", "1", host])` |
-| Hardcoded secrets (CWE-798) | `password="..."` → `password=os.environ.get("PASSWORD")` |
+| Command injection (CWE-78) | `os.system("ping -c 1 " + host)` → `subprocess.run(["ping", "-c", "1", "--", host])` (no shell, and `--` so the value cannot be read as an option) |
+| Hardcoded secrets (CWE-798) | `password="..."` → `password=os.environ["PASSWORD"]` |
 | Cross-site scripting (CWE-79) | `mark_safe("<b>" + name + "</b>")` → `format_html("<b>{}</b>", name)` |
 | Path traversal (CWE-22) | adds a check that the resolved path stays under the base directory, raising `PermissionError` otherwise |
 | XXE (CWE-611) | `xml.etree.ElementTree` → `defusedxml.ElementTree` (the fix PR says when your project must add `defusedxml`) |
